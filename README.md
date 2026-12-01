@@ -20,6 +20,13 @@ In Claude Code, type:
 /plugin install shagwich@shagwich-skills
 ```
 
+Or the same from a terminal:
+
+```
+claude plugin marketplace add shagwich/skills
+claude plugin install shagwich@shagwich-skills
+```
+
 Then restart Claude Code. The skills show up as `shagwich:kindergarden`,
 `shagwich:loopaudit` and `shagwich:mindmap`. Claude also picks them up on
 its own when what you are doing matches.
@@ -32,8 +39,9 @@ To get updates later:
 
 ## Without the plugin system
 
-Copy any folder under `skills/` into `~/.claude/skills/` on your computer.
-It works in every project, but you will not get updates.
+Copy the folders under `skills/` into `~/.claude/skills/` on your computer.
+It works in every project, but you will not get updates. Copy all three:
+loopaudit and mindmap point to the others.
 
 ## Notes
 
