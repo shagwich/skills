@@ -2,13 +2,13 @@
   "name": "shagwich-skills",
   "owner": { "name": "shagwich" },
   "metadata": {
-    "description": "Skills for building apps with Claude: a step-by-step walkthrough mode, an audit loop that runs until two auditors agree, and Jev mind, a search recipe for app assistants built on TypeSafe's Jev."
+    "description": "Skills for building apps with Claude: a step-by-step walkthrough mode, an audit loop that runs until two auditors agree, Jev mind, a search recipe for app assistants built on TypeSafe's Jev, and two grills that pin down what you mean before and after you build."
   },
   "plugins": [
     {
       "name": "shagwich",
       "source": "./",
-      "description": "Three skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), and jevmind (make an app's records findable by Jev, TypeSafe's decision model,, with a gate that sorts questions first)."
+      "description": "Five skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), jevmind (make an app's records findable by Jev, TypeSafe's decision model, with a gate that sorts questions first), hotgrill (grill the builder with multiple-choice questions and wild upgrade ideas before anything is built), and grillcode (grill the builder on what existing code actually does, then fix the gaps)."
     }
   ]
 }

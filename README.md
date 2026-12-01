@@ -1,12 +1,14 @@
 # shagwich skills
 
-Three skills for building apps with Claude Code.
+Five skills for building apps with Claude Code.
 
 | Skill | What it does |
 |---|---|
 | **kindergarden** | Walks you through technical setup (a hosting dashboard, DNS, API keys, any settings screen) one small step at a time, as if it were your first time on a computer. Type D for done. Say "grow up" to turn it off. |
 | **loopaudit** | Audits an app in rounds: a fresh Claude agent and OpenAI's Codex take turns reading the code, every finding is fixed with a test, and it stops only when both find nothing on the same commit. Uses a lot of model usage. |
 | **jevmind** | Jev mind. A recipe for making an app's records findable by its AI assistant, built on Jev, TypeSafe's fast decision model: every record gets a one-line card, tags, ties and other words, and a gate sorts each question first (find it, find then think, just think, or "nothing on the map called X"). |
+| **hotgrill** | Grills you before anything is built: one multiple-choice question at a time until Claude knows exactly what you mean, with wild upgrade ideas you had not thought of and the odd "are you sure?" question. A spice dial (Mild, Hot, Ghost Pepper) sets how wild, and a doneness meter (Rare to Well Done) shows how close it is. Starts on its own, on Mild, for big or vague builds. Say "just build it" to skip. |
+| **grillcode** | The same grill pointed at code that already exists: "This page does X. Did you mean it to?" It changes nothing while grilling. At the end it lists the gaps between what you meant and what got built, offers to fix them, and can write an intent file so later work keeps to what you meant. |
 
 ## Install
 
@@ -28,7 +30,8 @@ claude plugin install shagwich@shagwich-skills
 ```
 
 Then restart Claude Code. The skills show up as `shagwich:kindergarden`,
-`shagwich:loopaudit` and `shagwich:jevmind`. Claude also picks them up on
+`shagwich:loopaudit`, `shagwich:jevmind`, `shagwich:hotgrill` and
+`shagwich:grillcode`. Claude also picks them up on
 its own when what you are doing matches.
 
 To get updates later:
@@ -40,8 +43,9 @@ To get updates later:
 ## Without the plugin system
 
 Copy the folders under `skills/` into `~/.claude/skills/` on your computer.
-It works in every project, but you will not get updates. Copy all three:
-loopaudit and jevmind point to the others.
+It works in every project, but you will not get updates. Copy loopaudit
+and jevmind together, since each points to the other. hotgrill and
+grillcode each work on their own.
 
 ## Notes
 

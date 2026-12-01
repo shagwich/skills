@@ -1,7 +1,7 @@
 {
   "name": "shagwich",
-  "version": "1.1.0",
-  "description": "Three skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), and jevmind (make an app's records findable by Jev, TypeSafe's decision model,, with a gate that sorts questions first).",
+  "version": "1.2.0",
+  "description": "Five skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), jevmind (make an app's records findable by Jev, TypeSafe's decision model, with a gate that sorts questions first), hotgrill (grill the builder with multiple-choice questions and wild upgrade ideas before anything is built), and grillcode (grill the builder on what existing code actually does, then fix the gaps).",
   "author": { "name": "shagwich" },
   "repository": "https://github.com/shagwich/skills",
   "license": "MIT"
