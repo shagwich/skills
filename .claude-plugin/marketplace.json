@@ -1,0 +1,14 @@
+{
+  "name": "shagwich-skills",
+  "owner": { "name": "shagwich" },
+  "metadata": {
+    "description": "Skills for building apps with Claude: a step-by-step walkthrough mode, an audit loop that runs until two auditors agree, and a mind map search recipe for app assistants."
+  },
+  "plugins": [
+    {
+      "name": "shagwich",
+      "source": "./",
+      "description": "Three skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), and mindmap (make an app's records findable by its assistant, with a gate that sorts questions first)."
+    }
+  ]
+}

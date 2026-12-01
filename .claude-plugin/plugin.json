@@ -1,0 +1,8 @@
+{
+  "name": "shagwich",
+  "version": "1.0.0",
+  "description": "Three skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), and mindmap (make an app's records findable by its assistant, with a gate that sorts questions first).",
+  "author": { "name": "shagwich" },
+  "repository": "https://github.com/shagwich/skills",
+  "license": "MIT"
+}
