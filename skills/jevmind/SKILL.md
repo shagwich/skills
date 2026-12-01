@@ -1,9 +1,9 @@
 ---
-name: mindmap
-description: Mind map search for an app's assistant. Turn an app's records into a map an AI assistant can find its way around, with a gate in front that sorts every question before anything is searched. Every record becomes a thing with a one-line card, tags by kind of detail (who, where, when, which part of the business), ties to the things it belongs with, and a growing list of other words people use for it, plus a rulebook that names every table and fails the build when one is added without a decision. The gate decides whether a question is about something findable (answer from the map, no model), needs records and thinking (find, then hand to a writing model), or is pure thinking (skip the map), and says "nothing on the map called X" at once when the thing does not exist. Use it when the user says "mind map", "filing map", "tag system" or "make this searchable for the assistant", or invokes this skill; when adding search or an assistant to an app; when deciding which model answers an app's thinking questions; and whenever a build adds a new kind of record to an app that already has a mind map.
+name: jevmind
+description: Jev mind. Turn an app's records into a mind map that Jev, TypeSafe's fast decision model, can find its way around for the app's assistant, with a gate in front that sorts every question before anything is searched. Every record becomes a thing with a one-line card, tags by kind of detail (who, where, when, which part of the business), ties to the things it belongs with, and a growing list of other words people use for it, plus a rulebook that names every table and fails the build when one is added without a decision. The gate decides whether a question is about something findable (answer from the map, no model), needs records and thinking (find, then hand to a writing model), or is pure thinking (skip the map), and says "nothing on the map called X" at once when the thing does not exist. Use it when the user says "Jev mind", "filing map", "tag system" or "make this searchable for Jev" or for the assistant, or invokes this skill; when adding search or an assistant to an app; when deciding which model answers an app's thinking questions; and whenever a build adds a new kind of record to an app that already has a Jev mind.
 ---
 
-# Mind map
+# Jev mind
 
 The picture: a mind map, where every record has identifying details (a
 name, a date, a type of file, a place), each detail can be said in many
@@ -11,39 +11,51 @@ different words, and every record is tied to the things it belongs to: a
 client to the invoice, the invoice to the job, the job to its place. As
 dynamic as possible.
 
-And a **gate** in front, so the assistant does not waste time looking for
-things it does not know about or that do not exist. Questions that need
-reasoning go to a writing model instead of a search; questions about
-something that is not there are told so at once.
+And a **gate** in front, so anything using the Jev mind does not waste
+time looking for things it does not know about or that do not exist.
+Questions that need reasoning go to a writing model instead of a search;
+questions about something that is not there are told so at once.
 
-## Two models, two jobs
+## Jev, and the writer
 
-This recipe uses two kinds of model:
+The whole thing is built around **Jev**, the System One model from
+TypeSafe. Jev does not read or search, and it does not write. It takes the
+app's state and typed questions and answers each with a judgment and a
+probability. Two of its primitives do all the work here:
 
-- **The chooser.** A small, fast model that does not read or search. It is
-  handed a list of short options (at most a few hundred one-line
-  descriptions) and picks one, with a confidence. A classifier, a "System
-  One" style decision model (TypeSafe makes these), or a cheap LLM call
-  constrained to answer with one option id all work. Everything below
-  calls it "the chooser".
-- **The writer.** Whatever model the app already uses to write answers.
+- **Choice:** pick one option from a list of one-line descriptions. Its
+  confidence says how sure it is.
+- **Noul:** the probability that a statement is true ("this reply answers
+  the question without guessing").
 
-So "easy for the chooser" means four things: every thing has a card short
-enough to be one option, there is always a way to cut the choice down to a
-list that fits, the words a person uses can be matched to the words a
-record uses before the chooser is asked, and the chooser is told up front
-what kind of question it is looking at, so it never hunts the map for an
-answer the map cannot hold.
+Before building, read TypeSafe's docs: start at the index,
+https://docs.typesafe.ai/llms.txt, then the pages for Choice, Noul,
+Confidence, and the HTTP API or the SDK for the app's language. Check
+there how many options one Choice may hold; the cards below are sized to
+fit. Jev needs a TypeSafe API key, kept in the app's settings, never in
+code. Everything here also works, more slowly and with fewer answers
+coming straight from the map, with no key at all (see "Works with no Jev
+key").
 
-Code does the filing from the record's own fields. The chooser only sorts
-and finds. No model writes a tag, a tie or a card, so the map costs nothing
-to keep and is never wrong in a way nobody can explain. (The one thing a
+The other model is **the writer**: whatever model the app already uses to
+write answers in words.
+
+So "easy for Jev" means four things: every thing has a card short enough
+to be one option, there is always a way to cut the choice down to a list
+that fits, the words a person uses can be matched to the words a record
+uses before Jev is asked, and Jev is told up front what kind of question
+it is looking at, so it never hunts the map for an answer the map cannot
+hold.
+
+Code does the filing from the record's own fields. Jev only sorts and
+finds. No model writes a tag, a tie or a card, so the map costs nothing to
+keep and is never wrong in a way nobody can explain. (The one thing a
 model wrote that may sit on the map is a kept thought, saved by a person's
 tap and marked as an AI's answer; see the extras.)
 
-The overall shape is: **state, then the chooser decides, then a model
-writes only if words are needed, then code disposes.** Code always has the
-last word on what is shown or done.
+The overall shape is: **state, then Jev decides, then a model writes only
+if words are needed, then code disposes.** Code always has the last word
+on what is shown or done.
 
 ## The five parts
 
@@ -98,7 +110,7 @@ three closest names when one is near. No model writes, nothing is invented.
 
 ### How the gate decides, cheapest first
 
-1. **Code, before the chooser.** Take the question's meaningful words and
+1. **Code, before Jev.** Take the question's meaningful words and
    put the other words beside them (as in "How a question is answered").
    - If the question names a kind of thing the rulebook marks "not yet" or
      "never", reply that it is not on the map yet (or not kept here), in
@@ -110,17 +122,17 @@ three closest names when one is near. No model writes, nothing is invented.
      Smith). Note any specific word that matches nothing.
    - Run the cheap word search for candidate cards. It is code and costs
      no model, so it runs for every question.
-2. **One chooser call** with every question in it (ask independent
+2. **One Jev call** with every question in it (ask independent
    questions over the same state together, never one call each).
    Alongside what the app already asks (which card, and whether it answers
    by itself):
    - `kind`: a choice over find it, find then think, just think, and
      none/other. Each option is one plain line with an example.
-   - `weight`: only in apps that let the chooser pick the writer (below):
+   - `weight`: only in apps that let Jev pick the writer (below):
      a choice over light, reasoning, judgment.
    - In apps that browse a drawer when the words find nothing, the drawer
      and business questions ride in the same call instead of a second one.
-   The chooser sees the candidate cards, so it knows whether something
+   Jev sees the candidate cards, so it knows whether something
    matching is there.
 3. **Code disposes.**
    - Find it, and a card answers by itself: the card is the reply.
@@ -135,11 +147,11 @@ three closest names when one is near. No model writes, nothing is invented.
    - Just think: the writer gets the question and the app's own rules, and
      no records.
    - **Unsure** (kind confidence under the app's threshold, the none/other
-     answer, the chooser timed out, or no chooser configured): **find, then
+     answer, Jev timed out, or no Jev key): **find, then
      think**. A quick search runs; a record that answers by itself is shown
      without the model; otherwise whatever was found goes to the writer. It
      never misses a record and costs one model call at most.
-   - With no chooser, the "not there" reply still fires when the question
+   - With no Jev key, the "not there" reply still fires when the question
      names a kind on the map plus a specific word that matches nothing
      ("the invoice for Smith"). Everything else is find, then think.
 
@@ -147,7 +159,7 @@ three closest names when one is near. No model writes, nothing is invented.
 
 - **It does not take actions or small talk.** An app that already sorts
   intents (call someone, add to a list, chat) keeps doing that in the same
-  chooser call. The gate applies only when the intent is a question.
+  Jev call. The gate applies only when the intent is a question.
 - **It does not loosen what code allows.** Find then think and just think
   are advice. No model sets a price, a wage or a schedule; an action the
   answer suggests is a draft a person confirms.
@@ -164,22 +176,22 @@ notes.
 
 - **The app's usual writer (default).** Whatever already writes in that
   app gets every thinking question.
-- **The chooser picks how hard.** The gate's `weight` question rates each
+- **Jev picks how hard.** The gate's `weight` question rates each
   one light, reasoning or judgment, and the user names the model that fills
   each. Keep the three names in the app's settings, not in code, so one
   can be swapped without a build.
-- **Escalate on doubt.** Start with the cheapest model. One chooser
-  question on its reply ("this reply answers the question from what it was
-  given, without guessing", high means yes). Under the threshold, the same
+- **Escalate on doubt.** Start with the cheapest model. One Jev noul on
+  its reply ("this reply answers the question from what it was given,
+  without guessing", high means yes). Under the threshold, the same
   question and brief go one rung up (for example a small model, then a
   mid-size one, then the largest), at most to the top rung. The person sees
   only the last answer, with a small line when it went up.
 - **Battle mode.** An optional button, not the default path: the same
   question and brief go to two or three models at once and their answers
-  are shown side by side. The chooser referees in one call: "these answers
-  agree on the main point" and "which answer best uses the records it was
-  given". Agreement shows as one line on top; disagreement says "they
-  disagree" in plain words. The chooser's pick is marked, never used to
+  are shown side by side. Jev referees in one call: a noul, "these
+  answers agree on the main point", and a choice, "which answer best uses
+  the records it was given". Agreement shows as one line on top; disagreement says "they
+  disagree" in plain words. Jev's pick is marked, never used to
   hide the others. It costs two or three model calls per press, so it is a
   button, and limited to admins unless the user says otherwise.
 
@@ -226,7 +238,7 @@ answer in the app's notes.
   answer. A tap runs the question again as the next kind (a find becomes
   find then think; a just think becomes find then think; a "not there"
   becomes find then think with the closest names), and logs the miss: the
-  kind the chooser picked, its confidence, the kind the person wanted, the
+  kind Jev picked, its confidence, the kind the person wanted, the
   side, the date, and the question's meaningful words after the secret
   refusal. The page shows the misses so the kind question's wording and
   threshold can be tuned.
@@ -263,7 +275,7 @@ stamped out, never deleted.
   is shown or handed to a model, its own record is read again and must
   still be one that person may see. The index is a copy and copies go
   stale. This covers search hits, tied things, everything under a tag, any
-  list the chooser browses, the records in a find-then-think brief, and the
+  list Jev browses, the records in a find-then-think brief, and the
   closest names in a "not there" reply. One function, used everywhere.
 - **Each to their own side.** Decide who may read the map in the caller,
   from the live session, and test it. If staff and admins have different
@@ -282,7 +294,7 @@ stamped out, never deleted.
 - **Hear the whole question.** Look for other words, named kinds and
   specific words across the full question, not only its first few words
   or characters: spoken questions put the thing that matters last.
-- **A narrowing step must not hide the untagged.** When the chooser is sure
+- **A narrowing step must not hide the untagged.** When Jev is sure
   of a business (or any tag), put those things first and then the rest of
   the drawer. Many things carry no such tag at all.
 - **Nothing deleted** from what a person added (an other word, a kept
@@ -291,11 +303,11 @@ stamped out, never deleted.
 - **An other word is not a secret's hiding place.** Refuse a pair that
   names a password, a PIN, a card number or a key, and a pair made only of
   words every question contains.
-- **Works with no chooser.** With no chooser configured, everything still
+- **Works with no Jev key.** With no Jev key, everything still
   works on words, other words and ties alone, and every thinking question
   is find then think. Log one trace line per question with no personal
   content:
-  `ai <touchpoint> gate=<find|find_think|think|not_there|unsure> decide=<chooser|fallback|none> <ms> write=<model|none> <ms>`.
+  `ai <touchpoint> gate=<find|find_think|think|not_there|unsure> decide=<jev|fallback|none> <ms> write=<model|none> <ms>`.
 
 ## How a question is answered
 
@@ -308,16 +320,16 @@ stamped out, never deleted.
 3. Walk one step along the ties from the best few, and add what is found a
    step behind its source, with a line saying what it goes with. This is
    what answers "the invoice for the job on Oak Street" when the invoice
-   never mentions the street. (Cheap code; it runs before the chooser so
+   never mentions the street. (Cheap code; it runs before Jev so
    the cards are there for the kind question. A "just think" verdict
    throws them away unused.)
-4. Give the chooser a wide list (about two dozen cards), show the person a
+4. Give Jev a wide list (about two dozen cards), show the person a
    short one (about five). One call: which kind of question, which card,
    and does opening it answer the question by itself (plus weight, drawer
    and business where the app uses them). If it answers by itself, the
    link is the reply and no model writes.
 5. When the words found nothing and the question is a find that names no
-   specific thing, let the chooser pick among every card in the drawer it
+   specific thing, let Jev pick among every card in the drawer it
    picked in the same call. Unsure of the drawer, fall back to the newest
    of everything. When the words found nothing and the question named a
    specific thing, the answer is "not there".
@@ -351,19 +363,19 @@ Against a real database, not a double:
 - two index runs at once leave one of each row;
 - a thing hidden a moment ago is not shown by any road, before the index
   has caught up;
-- the chooser, with a stand-in, is handed the wide list and the kind
+- Jev, with a stand-in, is handed the wide list and the kind
   question in one call; the drawer browse happens only when the words find
   nothing and no specific thing was named; the other side's assistant is
   never narrowed and never sees a record;
-- the gate, with a stand-in chooser: a "just think" never puts a record in
+- the gate, with a stand-in Jev: a "just think" never puts a record in
   the brief and never browses; a find naming "Smith" when there is none
   says "not there" and calls no model; "Smyth" reaches Smith; a kind on
   the "not yet" list is answered without a search; low confidence,
-  none/other, a timeout and no chooser all land on find then think; a "not
+  none/other, a timeout and no Jev key all land on find then think; a "not
   there" never names the other side's thing;
 - the writer: each mode the app turned on calls the model it names, falls
   back to the usual writer on failure, and battle mode shows every answer
-  even when the chooser picks one;
+  even when Jev picks one;
 - the extras the app turned on: a ghost and a wrong turn never hold a
   secret or the whole question and never cross sides; a kept thought is
   marked stale when a tied thing changes and is never shown without its
@@ -383,7 +395,7 @@ anything touching money or sign-in.
    tables. Additive. Make existing things re-read on the next run.
 3. Each kind returns its tags and ties; the writer stores them whole.
 4. Search takes word groups; the walk along ties; the live check on both.
-5. The chooser: the wide list, with the gate's kind question in the same
+5. Jev: the wide list, with the gate's kind question in the same
    call.
 6. The gate's code step and dispose: specific words, near spellings, "not
    there", the unsure fallback.
@@ -394,8 +406,8 @@ anything touching money or sign-in.
     extras), changelog.
 11. Later stages, in the order the user chose: other assistants read the
     same map through the app's API or MCP connector; new things file
-    themselves (rules first, the chooser only when the rules find nothing,
-    a person's one tap when the chooser is unsure); the rulebook's "not
+    themselves (rules first, Jev only when the rules find nothing,
+    a person's one tap when Jev is unsure); the rulebook's "not
     yet" list, a few kinds at a time; the assistant offering an other word
     when one question finds nothing and the next one does (the ghost list
     is where to start).
@@ -403,7 +415,7 @@ anything touching money or sign-in.
 ## Adding the gate to an app that already has a map
 
 Adding it is steps 5 to 7 and 9 of the order above, on the map that is
-already there: the kind question joins the existing chooser call, the code
+already there: the kind question joins the existing Jev call, the code
 step goes in front of the existing search, and nothing about the things,
 tags or ties changes. Ask the writer and extras questions first.
 
@@ -414,7 +426,7 @@ tags or ties changes. Ask the writer and extras questions first.
   and on change; the other words live in a small file in the repo. The
   rulebook lists the files and sources instead of tables.
 - **On the phone:** the phone builds the cards and sends them; a small
-  server asks the chooser. The gate's code step can run on the phone, so a
+  server asks Jev. The gate's code step can run on the phone, so a
   "not there" needs no network at all.
 - **A public app:** the live check is per account. A thing is shown only
   to the account that owns it or to everyone if it is public, decided from
@@ -433,5 +445,5 @@ tags or ties changes. Ask the writer and extras questions first.
 End by telling the user, in plain words: how many kinds of thing are on
 the map, what is on the "not yet" list, which writer and extras the app
 has, what was tested against a real database, what was not tried (usually
-the real chooser and the real models), and what comes next in the order
+the real Jev and the real models), and what comes next in the order
 they chose.
