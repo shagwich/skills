@@ -2,13 +2,13 @@
   "name": "shagwich-skills",
   "owner": { "name": "shagwich" },
   "metadata": {
-    "description": "Skills for building apps with Claude: a step-by-step walkthrough mode, an audit loop that runs until two auditors agree, Jev mind, a search recipe for app assistants built on TypeSafe's Jev, and two grills that pin down what you mean before and after you build."
+    "description": "Skills for building apps with Claude: a step-by-step walkthrough mode, an audit loop that runs until two auditors agree, Jev mind, a search recipe for app assistants built on TypeSafe's Jev, two grills that pin down what you mean before and after you build, and four for the work that repeats: going live, iPhone test builds, writing down decisions, and starting new projects."
   },
   "plugins": [
     {
       "name": "shagwich",
       "source": "./",
-      "description": "Five skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), jevmind (make an app's records findable by Jev, TypeSafe's decision model, with a gate that sorts questions first), hotgrill (grill the builder with multiple-choice questions and wild upgrade ideas before anything is built), and grillcode (grill the builder on what existing code actually does, then fix the gaps)."
+      "description": "Nine skills: kindergarden (walk through technical setup one step at a time), loopaudit (audit an app in rounds with Claude and Codex until both find nothing), jevmind (make an app's records findable by Jev, TypeSafe's decision model, with a gate that sorts questions first), hotgrill (grill the builder with multiple-choice questions and wild upgrade ideas before anything is built), grillcode (grill the builder on what existing code actually does, then fix the gaps), golive (put an app online for the first time and prove a push deploys), testflight (send an iPhone build to TestFlight and see it through), ownercall (write down a lasting decision everywhere it belongs), and newproject (put a new project on the map of a many-project workspace)."
     }
   ]
 }
