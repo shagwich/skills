@@ -1,6 +1,6 @@
 # shagwich skills
 
-Nine skills for building apps with Claude Code.
+Ten skills for building apps with Claude Code.
 
 | Skill | What it does |
 |---|---|
@@ -13,6 +13,7 @@ Nine skills for building apps with Claude Code.
 | **testflight** | Sends an iPhone build out to TestFlight: build number, signing, upload, the right tester group, plain "what to test" notes, and a record of the build. It does not call a build shipped until Apple has processed it. |
 | **ownercall** | Writes down a lasting call of yours (a rule, a name, a priority, "from now on") in every place a later session will look, dated, never deleting the older call it replaces. |
 | **newproject** | Puts a new project into a workspace that keeps many projects under one folder: its own repo, its row on the map, its CLAUDE.md, its setup and ignore lines, and a launch config. Ends by offering hotgrill or golive. |
+| **uioverhaul** | Four redesigns of the same page at once, one from each of four outside design skills (Taste, Impeccable, Hallmark, Pro Max), each made by its own helper agent as a mockup. All four go side by side on one canvas, and you take one whole or mix them part by part. Nothing in the app changes until you pick. |
 
 ## Install
 
@@ -36,7 +37,7 @@ claude plugin install shagwich@shagwich-skills
 Then restart Claude Code. The skills show up as `shagwich:kindergarden`,
 `shagwich:loopaudit`, `shagwich:jevmind`, `shagwich:hotgrill`,
 `shagwich:grillcode`, `shagwich:golive`, `shagwich:testflight`,
-`shagwich:ownercall` and `shagwich:newproject`. Claude also picks them up
+`shagwich:ownercall`, `shagwich:newproject` and `shagwich:uioverhaul`. Claude also picks them up
 on its own when what you are doing matches.
 
 To get updates later:
@@ -51,8 +52,8 @@ Copy the folders under `skills/` into `~/.claude/skills/` on your computer.
 It works in every project, but you will not get updates. Copy loopaudit
 and jevmind together, since each points to the other. golive works best
 with kindergarden and loopaudit beside it, testflight with kindergarden,
-and newproject with hotgrill and golive. hotgrill, grillcode and ownercall
-each work on their own.
+newproject with hotgrill and golive, and uioverhaul with ownercall.
+hotgrill, grillcode and ownercall each work on their own.
 
 ## Notes
 
@@ -61,6 +62,11 @@ each work on their own.
 - testflight needs a Mac with Xcode and an Apple Developer account, with
   an App Store Connect API key on that Mac.
 - newproject uses the GitHub CLI (`gh`), signed in, to make each new repo.
+- uioverhaul drives four design skills made by other people, which are not
+  in this plugin. Install each from its own GitHub repo first:
+  `Leonxlnx/taste-skill`, `pbakaus/impeccable`, `Nutlope/hallmark` and
+  `nextlevelbuilder/ui-ux-pro-max-skill`. It runs four long helper agents at
+  once, so it uses a lot of model usage. It never makes paid AI images.
 - jevmind is a recipe, not a library: Claude reads it and builds the pieces
   in your app's own language and database. Jev needs a TypeSafe API key
   (docs at https://docs.typesafe.ai); without one it still works on plain
